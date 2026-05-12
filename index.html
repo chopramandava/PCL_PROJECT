@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eye Disease Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>👁️ Eye Disease Detection</h1>
+    <p class="subtitle">Upload an eye scan to detect possible diseases</p>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br><br>
+        <button type="submit">Detect Disease</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            {% if prediction == "Normal" %}
+                <h2 class="healthy">Healthy Eye ✅</h2>
+            {% else %}
+                <h2 class="disease">Detected: {{ prediction }}</h2>
+            {% endif %}
+
+            <p>Confidence: {{ confidence }}%</p>
+        </div>
+    {% endif %}
+
+    <p class="note">⚠️ This is an AI-based prediction. Consult a doctor.</p>
+</div>
+
+</body>
+</html>
